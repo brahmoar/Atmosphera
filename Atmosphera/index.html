@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experiencia interactiva de paisaje estacional con efectos atmosféricos dinámicos">
+    <title>Atmosphera - Paisaje Estacional Interactivo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="season-spring">
+
+    <!-- Pantalla de Introducción -->
+    <div id="intro-screen">
+        <div class="intro-glass">
+            <div class="intro-content">
+                <h1 class="brand-title">ATMOSPHERA</h1>
+                <div class="separator"></div>
+                <p class="brand-subtitle">HTML • CSS • JavaScript</p>
+                
+                <button id="start-btn" class="btn-minimal" aria-label="Iniciar experiencia">
+                    INICIAR EXPERIENCIA
+                </button>
+            </div>
+            <div class="intro-footer">Diseñado para inmersión visual</div>
+        </div>
+    </div>
+
+    <!-- Capa de Interfaz de Usuario -->
+    <div id="ui-layer">
+        <!-- Panel de Información -->
+        <div class="info-panel">
+            <h2 id="temp-display">22°C</h2>
+            <p id="season-label">Primavera</p>
+            <div id="time-label">12:00 PM</div>
+        </div>
+
+        <!-- Control de Tiempo -->
+        <div class="time-control">
+            <input 
+                type="range" 
+                id="time-slider" 
+                min="0" 
+                max="100" 
+                value="50" 
+                aria-label="Control de hora del día"
+            >
+        </div>
+
+        <!-- Dock de Controles de Estaciones -->
+        <div class="controls-dock">
+            <button class="dock-icon active" data-season="spring" aria-label="Primavera">
+                🌸
+            </button>
+            <button class="dock-icon" data-season="summer" aria-label="Verano">
+                ☀️
+            </button>
+            <button class="dock-icon" data-season="autumn" aria-label="Otoño">
+                🍂
+            </button>
+            <button class="dock-icon" data-season="winter" aria-label="Invierno">
+                ❄️
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas para Efectos Climáticos -->
+    <canvas id="weather-canvas" aria-hidden="true"></canvas>
+
+    <!-- Efectos Celestes -->
+    <div class="stars" aria-hidden="true"></div>
+    <div class="aurora" aria-hidden="true"></div>
+    
+    <!-- Sol -->
+    <div class="sun-container" aria-hidden="true">
+        <div class="sun-rays"></div> 
+    </div>
+    
+    <!-- Luna -->
+    <div class="moon" aria-hidden="true">
+        <div class="crater c1"></div>
+        <div class="crater c2"></div>
+    </div>
+
+    <!-- Nubes -->
+    <div class="clouds-container" aria-hidden="true">
+        <div class="cloud c-1"></div>
+        <div class="cloud c-2"></div>
+        <div class="cloud c-3"></div>
+    </div>
+    
+    <!-- Pájaros -->
+    <div class="birds-container" aria-hidden="true">
+        <div class="bird b1"></div>
+        <div class="bird b2"></div>
+    </div>
+
+    <!-- Contenedor Principal del Paisaje -->
+    <div class="landscape-container" aria-hidden="true">
+        <!-- Montañas -->
+        <div class="mountain back"></div>
+        <div class="mountain mid"></div>
+        
+        <!-- Bosque Lejano -->
+        <div class="forest-back"></div>
+        
+        <!-- Niebla -->
+        <div class="mist"></div>
+
+        <!-- Colinas -->
+        <div class="hill-bg"></div>
+        <div class="hill-fg"></div>
+
+        <!-- Estanque -->
+        <div class="pond-container">
+            <div class="pond-reflection"></div>
+        </div>
+
+        <!-- Cabaña -->
+        <div class="cabin-container">
+            <!-- Chimenea -->
+            <div class="chimney">
+                <div class="smoke s1"></div>
+                <div class="smoke s2"></div>
+                <div class="smoke s3"></div>
+            </div>
+            
+            <!-- Cuerpo de la Cabaña -->
+            <div class="cabin-body">
+                <!-- Ventana -->
+                <div class="window">
+                    <div class="window-light"></div>
+                    <div class="window-frame"></div>
+                </div>
+                
+                <!-- Puerta -->
+                <div class="door"></div>
+                
+                <!-- Flores de la Ventana -->
+                <div class="flower-box">
+                    <div class="mini-flower"></div>
+                    <div class="mini-flower"></div>
+                    <div class="mini-flower"></div>
+                </div>
+
+                <!-- Farol -->
+                <div class="lantern">
+                    <div class="lantern-light"></div>
+                </div>
+            </div>
+            
+            <!-- Techo -->
+            <div class="roof"></div>
+            <div class="snow-roof"></div>
+            <div class="icicles"></div>
+        </div>
+
+        <!-- Árbol con Columpio -->
+        <div class="tree-container">
+            <!-- Tronco -->
+            <div class="trunk"></div>
+            
+            <!-- Follaje -->
+            <div class="leaves-group">
+                <div class="leaves l-1"></div>
+                <div class="leaves l-2"></div>
+                <div class="leaves l-3"></div>
+                <div class="snow-tree"></div>
+            </div>
+            
+            <!-- Columpio -->
+            <div class="swing-wrapper">
+                <div class="rope rope-left"></div>
+                <div class="rope rope-right"></div>
+                <div class="seat"></div>
+            </div>
+        </div>
+
+        <!-- Detalles del Suelo -->
+        <div class="ground-details">
+            <div class="rock r1"></div>
+            <div class="rock r2"></div>
+        </div>
+        
+        <!-- Vegetación Procedural -->
+        <div id="vegetation"></div>
+        
+        <!-- Sombra -->
+        <div class="shadow"></div>
+    </div>
+
+    <!-- Script Principal -->
+    <script src="app.js"></script>
+</body>
+</html>
